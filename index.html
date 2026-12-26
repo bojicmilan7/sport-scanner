@@ -365,8 +365,7 @@ async function loadWallet(){
   $('walletTotal').textContent=money(total)+' USDT';
   $('walletUsdt').textContent=money(usdt?Number(usdt.free||0)+Number(usdt.locked||0):Number(data.freeUSDT||0))+' USDT';
   const visible=assets.filter(a=>
-   Number(a.valueUSDT??a.usdtValue??a.value??0)>0||
-   ((Number(a.free)||0)+(Number(a.locked)||0)>0)
+   Number(a.valueUSDT??a.usdtValue??a.value??0)>5
   );
   $('walletCount').textContent=visible.length;
   $('assets').innerHTML=visible.length?visible.map(a=>{
