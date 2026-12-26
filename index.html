@@ -9,336 +9,97 @@
 <style>
 :root{
  color-scheme:dark;
- --bg:#0b0e11;
- --panel:#181a20;
- --panel2:#20232b;
- --muted:#848e9c;
- --line:#2b3039;
- --yellow:#f0b90b;
- --green:#0ecb81;
- --red:#f6465d;
+ --bg:#0b0e11;--panel:#181a20;--panel2:#20232b;
+ --muted:#848e9c;--line:#2b3039;
+ --yellow:#f0b90b;--green:#0ecb81;--red:#f6465d;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:#eaecef;
- font:14px Inter,system-ui,Arial,sans-serif;
-}
-main{
- width:100%;
- max-width:1500px;
- margin:0 auto;
- padding:22px 22px 55px;
-}
-.top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:18px;
- flex-wrap:wrap;
- padding:8px 0 24px;
- border-bottom:1px solid var(--line);
-}
-h1{
- font-size:25px;
- font-weight:750;
- margin:0 0 7px;
- letter-spacing:-.6px;
-}
-h1:before{
- content:"";
- display:inline-block;
- width:7px;
- height:24px;
- background:var(--yellow);
- border-radius:4px;
- margin-right:11px;
- vertical-align:-4px;
-}
+body{margin:0;background:var(--bg);color:#eaecef;font:14px Inter,system-ui,Arial,sans-serif}
+main{width:100%;max-width:1500px;margin:0 auto;padding:22px 22px 55px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:8px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-size:25px;font-weight:750;margin:0 0 7px;letter-spacing:-.6px}
+h1:before{content:"";display:inline-block;width:7px;height:24px;background:var(--yellow);border-radius:4px;margin-right:11px;vertical-align:-4px}
 .sub,.muted{color:var(--muted)}
-.pill{
- border:1px solid var(--line);
- border-radius:8px;
- padding:9px 13px;
- color:var(--yellow);
- background:#20232b;
- font-size:12px;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;
- margin:18px 0;
-}
-.card,.panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:12px;
-}
+.pill{border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--yellow);background:#20232b;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .card{padding:17px}
-.k{
- color:var(--muted);
- font-size:12px;
- font-weight:500;
-}
-.v{
- font-size:24px;
- font-weight:700;
- margin-top:9px;
- letter-spacing:-.4px;
- font-variant-numeric:tabular-nums;
-}
-button{
- background:var(--yellow);
- color:#181a20;
- border:0;
- border-radius:7px;
- padding:10px 16px;
- font-weight:700;
- cursor:pointer;
- transition:.15s;
-}
+.k{color:var(--muted);font-size:12px;font-weight:500}
+.v{font-size:24px;font-weight:700;margin-top:9px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+button{background:var(--yellow);color:#181a20;border:0;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.15s}
 button:hover{filter:brightness(1.1)}
-button.secondary{
- background:#2b3039;
- color:#eaecef;
- border:1px solid #383e48;
-}
+button.secondary{background:#2b3039;color:#eaecef;border:1px solid #383e48}
 button:disabled{opacity:.5;cursor:wait}
-input{
- background:#0b0e11;
- border:1px solid #383e48;
- border-radius:7px;
- padding:11px;
- color:#fff;
- min-width:0;
- outline:none;
-}
-input:focus{border-color:var(--yellow)}
-label{
- display:flex;
- flex-direction:column;
- gap:7px;
- color:var(--muted);
- font-size:12px;
-}
-.panel{
- padding:0;
- overflow:hidden;
- margin:16px 0;
-}
-.panelhead{
- padding:17px 19px;
- border-bottom:1px solid var(--line);
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
-}
-.panelhead strong{
- font-size:15px;
- font-weight:700;
-}
+input,select{background:#0b0e11;border:1px solid #383e48;border-radius:7px;padding:11px;color:#fff;min-width:0;outline:none}
+input:focus,select:focus{border-color:var(--yellow)}
+label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px}
+.panel{padding:0;overflow:hidden;margin:16px 0}
+.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panelhead strong{font-size:15px;font-weight:700}
 .tablewrap{width:100%;overflow-x:auto}
-table{
- width:100%;
- border-collapse:collapse;
- min-width:850px;
-}
-th,td{
- text-align:left;
- padding:13px 11px;
- border-bottom:1px solid var(--line);
- white-space:nowrap;
- font-size:12px;
-}
-th{
- color:var(--muted);
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:.07em;
- background:#1e2027;
-}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;background:#1e2027}
 tbody tr:hover{background:#20232b}
-.status{
- font-size:10px;
- font-weight:700;
- border-radius:5px;
- padding:6px 8px;
- background:#123a2e;
- color:var(--green);
-}
+.status{font-size:10px;font-weight:700;border-radius:5px;padding:6px 8px;background:#123a2e;color:var(--green)}
 .potential{background:#3b3012;color:var(--yellow)}
 .wait{background:#29313e;color:#aebbd0}
 .score{font-weight:800;font-size:15px}
-.scorebar{
- height:5px;
- background:#303640;
- border-radius:99px;
- overflow:hidden;
- margin-top:6px;
- min-width:76px;
-}
-.scorebar span{
- display:block;
- height:100%;
- background:var(--yellow);
-}
-.controls{
- display:flex;
- gap:10px;
- align-items:end;
- flex-wrap:wrap;
- margin:14px 0;
-}
+.scorebar{height:5px;background:#303640;border-radius:99px;overflow:hidden;margin-top:6px;min-width:76px}
+.scorebar span{display:block;height:100%;background:var(--yellow)}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}
 .controls input{width:140px}
-.wallet-grid{
- display:grid;
- grid-template-columns:1.5fr 1fr 1fr;
- gap:12px;
- padding:17px;
-}
-.wallet-grid .card{
- background:var(--panel2);
- border:1px solid #303640;
- min-height:92px;
-}
-.wallet-grid .card:first-child{
- border-color:#66531b;
- background:linear-gradient(120deg,#292516,#20232b);
-}
-.wallet-grid .card:first-child .v{
- color:var(--yellow);
- font-size:28px;
-}
-.asset{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- padding:15px 20px;
- border-top:1px solid var(--line);
- font-variant-numeric:tabular-nums;
-}
+.wallet-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;padding:17px}
+.wallet-grid .card{background:var(--panel2);border:1px solid #303640;min-height:92px}
+.wallet-grid .card:first-child{border-color:#66531b;background:linear-gradient(120deg,#292516,#20232b)}
+.wallet-grid .card:first-child .v{color:var(--yellow);font-size:28px}
+.asset{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .asset b{font-size:13px}
 .asset small{font-size:11px}
-.good{color:var(--green)}
-.bad{color:var(--red)}
-.log,.note{
- margin-top:13px;
- color:var(--muted);
- font-size:12px;
- line-height:1.7;
-}
-.right{
- display:flex;
- gap:8px;
- align-items:center;
- flex-wrap:wrap;
-}
+.good{color:var(--green)}.bad{color:var(--red)}
+.log,.note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.7}
+.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #assets{background:#181a20}
 #refreshWallet{padding:8px 13px}
 #scan{background:var(--yellow)}
 #stop{border-color:#49313a;color:var(--red)}
-
-.settings{
- margin:0 14px 14px;
- border-top:1px solid var(--line);
- padding-top:12px;
-}
-.settings summary{
- cursor:pointer;
- color:var(--muted);
- font-size:12px;
- padding:5px 0;
-}
-.settings-content{
- display:flex;
- flex-wrap:wrap;
- align-items:end;
- gap:10px;
- padding-top:12px;
-}
-.settings-content label{
- min-width:220px;
-}
+.settings{margin:0 14px 14px;border-top:1px solid var(--line);padding-top:12px}
+.settings summary{cursor:pointer;color:var(--muted);font-size:12px;padding:5px 0}
+.settings-content{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding-top:12px}
+.settings-content label{min-width:220px}
 .settings-content input{width:100%}
 .settings-content .note{flex-basis:100%}
-
+.calc-input{width:100%;margin-top:9px;font-size:21px;font-weight:700}
+.calc-select{width:100%;margin-top:9px;font-size:17px;font-weight:700}
+.calc-help{font-size:10px;margin-top:5px;color:var(--muted)}
 @media(max-width:760px){
  main{padding:12px 10px 35px}
  .top{align-items:flex-start;padding-bottom:16px}
  h1{font-size:21px}
  .sub{font-size:11px;line-height:1.5}
- .cards{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  margin:12px 0;
- }
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
  .card{padding:12px}
  .k{font-size:10px}
  .v{font-size:19px}
- .wallet-grid{
-  grid-template-columns:1fr 1fr;
-  padding:10px;
-  gap:8px;
- }
+ .wallet-grid{grid-template-columns:1fr 1fr;padding:10px;gap:8px}
  .wallet-grid .card{padding:12px;min-height:85px}
  .wallet-grid .card:first-child{grid-column:1/-1}
  .wallet-grid .card:first-child .v{font-size:26px}
  .asset{padding:13px 12px}
- .controls{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
- }
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
  .controls button{padding:11px 7px;font-size:12px}
  .controls label{font-size:11px}
  .controls input{width:100%}
  .panelhead{padding:13px}
  .panelhead strong{font-size:13px}
  .tablewrap{overflow:visible;padding:0 8px 8px}
- table{
-  min-width:0;
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0 8px;
- }
+ table{min-width:0;width:100%;border-collapse:separate;border-spacing:0 8px}
  thead{display:none}
  tbody{display:block}
- tbody tr{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0 9px;
-  background:#20232b;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:8px 10px;
-  margin-bottom:9px;
- }
- tbody tr td{
-  display:flex;
-  justify-content:space-between;
-  gap:7px;
-  padding:8px 0;
-  white-space:normal;
-  font-size:11px;
-  min-width:0;
-  border-bottom:1px solid #303640;
- }
- tbody tr td:before{
-  content:attr(data-label);
-  color:var(--muted);
-  font-size:9px;
-  text-transform:uppercase;
-  flex-shrink:0;
- }
- tbody tr td[colspan]{
-  grid-column:1/-1;
-  justify-content:center;
- }
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 9px;background:#20232b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:9px}
+ tbody tr td{display:flex;justify-content:space-between;gap:7px;padding:8px 0;white-space:normal;font-size:11px;min-width:0;border-bottom:1px solid #303640}
+ tbody tr td:before{content:attr(data-label);color:var(--muted);font-size:9px;text-transform:uppercase;flex-shrink:0}
+ tbody tr td[colspan]{grid-column:1/-1;justify-content:center}
  tbody tr td[colspan]:before{content:none}
  .settings-content{display:grid;grid-template-columns:1fr}
  .settings-content label{min-width:0}
@@ -424,11 +185,18 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
  </div>
  <div class="card">
   <div class="k">Kapital za kalkulaciju</div>
-  <div class="v">100 USDT</div>
+  <input class="calc-input" id="capital" type="number" min="1" step="any" value="100">
+  <div class="calc-help">USDT · maksimalna vrednost pozicije</div>
  </div>
  <div class="card">
-  <div class="k">Rizik / cilj po poziciji</div>
-  <div class="v">2 / 6 USDT</div>
+  <div class="k">Odnos rizika i dobiti</div>
+  <select class="calc-select" id="riskRatio">
+   <option value="1">1 : 1</option>
+   <option value="1.5">1 : 1.5</option>
+   <option value="2" selected>1 : 2</option>
+   <option value="3">1 : 3</option>
+  </select>
+  <div class="calc-help" id="riskSummary">Planirani rizik 2 / cilj 4 USDT</div>
  </div>
 </section>
 
@@ -453,7 +221,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
    <thead>
     <tr>
      <th>Rang</th><th>Par</th><th>Ocena</th><th>Status</th>
-     <th>Trenutna cena</th><th>Ulaz</th><th>Stop</th><th>Cilj 1:3</th>
+     <th>Trenutna cena</th><th>Ulaz</th><th>Stop</th><th id="targetHeading">Cilj 1:2</th>
      <th>RSI</th><th>ATR 1h</th><th>Neto cilj</th><th>Pozicija</th><th>Rizik</th>
     </tr>
    </thead>
@@ -467,7 +235,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
 <div class="log" id="log">Novčanik se automatski povezuje kada postoji sačuvan token.</div>
 
 <div class="note">
- <b>Važno:</b> Skener ne kupuje i ne prodaje. Isključuje stablecoine i bStocks i tokene sa ATR(14) na 1h ispod 0,25%. Stop se procenjuje iz minimuma poslednjih 10 zatvorenih 1h sveća. Kalkulacija koristi procenjene troškove: 0,10% provizije po strani + 0,05% klizanja po strani. Kapital je ograničen na 100 USDT, rizik na 2 USDT. Ocena je rang tehničke postavke, nije verovatnoća uspeha. Novčanik prikazuje stanje preko Binance read-only API-ja; vrednosti i P/L mogu zavisiti od dostupnih podataka.
+ <b>Važno:</b> Skener ne kupuje i ne prodaje. Isključuje stablecoine i bStocks i tokene sa ATR(14) na 1h ispod 0,25%. Stop se procenjuje iz minimuma poslednjih 10 zatvorenih 1h sveća. Kalkulacija koristi procenjene troškove: 0,10% provizije po strani + 0,05% klizanja po strani. Planirani rizik je 2 USDT, dok kapital određuje maksimalnu veličinu pozicije. Ocena je rang tehničke postavke, nije verovatnoća uspeha. Novčanik prikazuje stanje preko Binance read-only API-ja; vrednosti i P/L mogu zavisiti od dostupnih podataka.
 </div>
 
 </main>
@@ -475,10 +243,12 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
 <script>
 const $=id=>document.getElementById(id);
 let timer=null,busy=false,stopRequested=false;
+let lastCandidates=[];
 
 const API='https://api.binance.com';
 const WORKER_DEFAULT='https://sport-scanner-api.bojicmilan7.workers.dev';
 const FEE_RATE=.001,SLIPPAGE_RATE=.0005,COST_RATE=FEE_RATE+SLIPPAGE_RATE,MIN_ATR_PCT=.25;
+const RISK_BUDGET=2;
 
 const STABLE_BASES=new Set([
  'FDUSD','USDT','USDC','USDP','TUSD','DAI','BUSD','PYUSD',
@@ -492,9 +262,82 @@ function fmt(x){
 }
 function money(x){
  return Number(x||0).toLocaleString('en-US',{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
+  minimumFractionDigits:2,maximumFractionDigits:2
  });
+}
+
+function getTradeSettings(){
+ const entered=Number($('capital').value);
+ const capital=Number.isFinite(entered)&&entered>0?entered:100;
+ const ratio=Number($('riskRatio').value)||2;
+ return {capital,ratio};
+}
+
+function saveTradeSettings(){
+ localStorage.setItem('ss_capital',$('capital').value);
+ localStorage.setItem('ss_risk_ratio',$('riskRatio').value);
+}
+
+function updateTradeSummary(){
+ const {capital,ratio}=getTradeSettings();
+ const target=RISK_BUDGET*ratio;
+ $('riskSummary').textContent=
+  `Planirani rizik ${money(RISK_BUDGET)} / cilj ${money(target)} USDT · kapital ${money(capital)} USDT`;
+ $('targetHeading').textContent='Cilj 1:'+ratio;
+}
+
+function calculatePosition(x){
+ const {capital,ratio}=getTradeSettings();
+ const entry=x.entry,stop=x.stop;
+ const lossPerUnit=(entry-stop)+entry*COST_RATE+stop*COST_RATE;
+
+ if(!(lossPerUnit>0&&entry>0)){
+  return {...x,qty:0,notional:0,risk:0,target:0,netTarget:0};
+ }
+
+ const qty=Math.min(RISK_BUDGET/lossPerUnit,capital/entry);
+ const actualRisk=qty*lossPerUnit;
+ const target=(entry*(1+COST_RATE)+ratio*lossPerUnit)/(1-COST_RATE);
+ const netTarget=qty*((target-entry)-entry*COST_RATE-target*COST_RATE);
+
+ return {
+  ...x,
+  qty,
+  notional:qty*entry,
+  risk:actualRisk,
+  target,
+  netTarget
+ };
+}
+
+function renderCandidates(){
+ updateTradeSummary();
+
+ const top=lastCandidates.slice(0,3).map(calculatePosition);
+ $('signals').textContent=top.length;
+
+ $('rows').innerHTML=top.length?top.map((x,i)=>{
+  const cls=x.status==='POTVRĐEN SIGNAL'?'':x.status==='BLIZU ULAZA'?'potential':'wait';
+
+  return `<tr>
+   <td data-label="Rang"><b>#${i+1}</b></td>
+   <td data-label="Par"><b>${escapeHtml(x.sym)}</b></td>
+   <td data-label="Ocena">
+    <div class="score">${x.score}/100</div>
+    <div class="scorebar"><span style="width:${x.score}%"></span></div>
+   </td>
+   <td data-label="Status"><span class="status ${cls}">${x.status}</span></td>
+   <td data-label="Cena">${fmt(x.currentPrice)}</td>
+   <td data-label="Ulaz">${fmt(x.entry)}</td>
+   <td data-label="Stop">${fmt(x.stop)}</td>
+   <td data-label="Cilj">${fmt(x.target)}</td>
+   <td data-label="RSI">${x.rsi.toFixed(1)}</td>
+   <td data-label="ATR 1h">${x.atr.toFixed(2)}%</td>
+   <td data-label="Neto cilj">≈ ${x.netTarget.toFixed(2)} USDT</td>
+   <td data-label="Pozicija">${fmt(x.notional)} USDT</td>
+   <td data-label="Rizik">≈ ${x.risk.toFixed(2)} USDT</td>
+  </tr>`;
+ }).join(''):'<tr><td colspan="13" class="muted">Nema kandidata po zadatim pravilima.</td></tr>';
 }
 
 async function get(path){
@@ -583,13 +426,6 @@ async function analyse(sym,baseAsset){
 
  if(!(dist>0&&dist<=.08))return null;
 
- const riskBudget=2,capital=100;
- const lossPerUnit=(entry-stop)+entry*COST_RATE+stop*COST_RATE;
- const qty=Math.min(riskBudget/lossPerUnit,capital/entry);
- const actualRisk=qty*lossPerUnit;
- const target=(entry*(1+COST_RATE)+3*lossPerUnit)/(1-COST_RATE);
- const netTarget=qty*((target-entry)-entry*COST_RATE-target*COST_RATE);
-
  const trendScore=25*(e50>e200?.65+.35*Math.min(1,Math.max(0,(price4/e200-1)/.025)):0);
  const emaDist=Math.min(Math.abs(last.c-e20)/e20,Math.abs(last.c-e50h)/e50h);
  let locationScore=last.c>e20?20:last.c>e50h?15:near?10:4;
@@ -617,8 +453,8 @@ async function analyse(sym,baseAsset){
  const status=confirmed?'POTVRĐEN SIGNAL':score>=75?'BLIZU ULAZA':'ČEKAJ';
 
  return{
-  sym,status,entry,stop,target,rsi:rNow,atr,netTarget,
-  qty,notional:qty*entry,risk:actualRisk,score,currentPrice:entry
+  sym,status,entry,stop,rsi:rNow,atr,
+  score,currentPrice:entry
  };
 }
 
@@ -678,31 +514,8 @@ async function runScan(){
   }
 
   found.sort((a,b)=>b.score-a.score);
-  const top=found.slice(0,3);
-  $('signals').textContent=top.length;
-
-  $('rows').innerHTML=top.length?top.map((x,i)=>{
-   const cls=x.status==='POTVRĐEN SIGNAL'?'':x.status==='BLIZU ULAZA'?'potential':'wait';
-
-   return `<tr>
-    <td data-label="Rang"><b>#${i+1}</b></td>
-    <td data-label="Par"><b>${x.sym}</b></td>
-    <td data-label="Ocena">
-     <div class="score">${x.score}/100</div>
-     <div class="scorebar"><span style="width:${x.score}%"></span></div>
-    </td>
-    <td data-label="Status"><span class="status ${cls}">${x.status}</span></td>
-    <td data-label="Cena">${fmt(x.currentPrice)}</td>
-    <td data-label="Ulaz">${fmt(x.entry)}</td>
-    <td data-label="Stop">${fmt(x.stop)}</td>
-    <td data-label="Cilj">${fmt(x.target)}</td>
-    <td data-label="RSI">${x.rsi.toFixed(1)}</td>
-    <td data-label="ATR 1h">${x.atr.toFixed(2)}%</td>
-    <td data-label="Neto cilj">≈ ${x.netTarget.toFixed(2)} USDT</td>
-    <td data-label="Pozicija">${fmt(x.notional)} USDT</td>
-    <td data-label="Rizik">≈ ${x.risk.toFixed(2)} USDT</td>
-   </tr>`;
-  }).join(''):'<tr><td colspan="13" class="muted">Nema kandidata po zadatim pravilima.</td></tr>';
+  lastCandidates=found.slice(0,3);
+  renderCandidates();
 
   $('updated').textContent='Ažurirano: '+new Date().toLocaleString('sr-RS');
   $('log').textContent=`Završeno: ${done}/${syms.length} parova. Prikazana su najviše 3 kandidata.`;
@@ -759,7 +572,7 @@ async function loadWallet(){
   $('walletTotal').textContent=money(total)+' USDT';
   $('walletUsdt').textContent=money(
    usdt?
-    Number(usdt.free||0)+Number(usdt.locked||0):
+    Number(usdt.free||0):
     Number(data.freeUSDT||0)
   )+' USDT';
 
@@ -804,6 +617,26 @@ function escapeHtml(s){
  }[c]));
 }
 
+$('capital').addEventListener('input',()=>{
+ saveTradeSettings();
+ renderCandidates();
+});
+
+$('riskRatio').addEventListener('change',()=>{
+ saveTradeSettings();
+ renderCandidates();
+});
+
+function loadTradeSettings(){
+ const capital=localStorage.getItem('ss_capital');
+ const ratio=localStorage.getItem('ss_risk_ratio');
+
+ if(capital!==null&&Number(capital)>0)$('capital').value=capital;
+ if(['1','1.5','2','3'].includes(ratio))$('riskRatio').value=ratio;
+
+ updateTradeSummary();
+}
+
 $('saveConnect').onclick=()=>{
  const url=$('workerUrl').value.trim();
  const token=$('appToken').value.trim();
@@ -841,6 +674,7 @@ $('stop').onclick=()=>{
 };
 
 setConfigInputs();
+loadTradeSettings();
 
 if(savedConfig().token){
  loadWallet();
