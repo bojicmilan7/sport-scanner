@@ -1,0 +1,13 @@
+SPORT SCANNER PWA 1.3.7
+
+Ovo je paket za objavu postojece mobilne verzije skenera (kod iz 1.3.6) kao PWA preko GitHub Pages. Nije native APK.
+
+1. Raspakujte ZIP.
+2. Na GitHub repozitorijum sport-scanner otpremite SADRZAJ foldera sport-scanner-pwa u root repozitorijuma, ukljucujuci .github/workflows/deploy.yml.
+3. U Settings > Pages izaberite Build and deployment > Source: GitHub Actions.
+4. Sacekajte da workflow Publish Sport Scanner PWA zavrsi.
+5. Aplikacija ce biti na https://USERNAME.github.io/sport-scanner/ .
+
+Za kasnije izmene, zamenite fajlove u repozitorijumu i commit-ujte na main. GitHub Actions ce automatski objaviti novu verziju; aplikaciju nije potrebno ponovo instalirati.
+
+Napomena: ova verzija sadrzi skener iz 1.3.6 umotan u PWA paket. Ne sadrzi jos novo pracenje otvorene pozicije/dinamicko zatvaranje koje je razmatrano u razgovoru. Skener je analiza-only i ne izvrsava naloge.
