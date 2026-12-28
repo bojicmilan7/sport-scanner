@@ -4,117 +4,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sport Scanner 2.0</title>
+<title>Sport Scanner 2.1</title>
+<meta name="theme-color" content="#0b0e11">
 
 <style>
 :root{
  color-scheme:dark;
- --bg:#0b0e11;--panel:#181a20;--panel2:#20232b;
- --muted:#848e9c;--line:#2b3039;
- --yellow:#f0b90b;--green:#0ecb81;--red:#f6465d;
+ --bg:#0b0e11;
+ --panel:#181a20;
+ --panel2:#20232b;
+ --muted:#848e9c;
+ --line:#2b3039;
+ --blue:#65b9f7;
+ --green:#0ecb81;
+ --red:#f6465d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#eaecef;font:14px Inter,system-ui,Arial,sans-serif}
-main{width:100%;max-width:1500px;margin:0 auto;padding:22px 22px 55px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:8px 0 24px;border-bottom:1px solid var(--line)}
-h1{font-size:25px;font-weight:750;margin:0 0 7px;letter-spacing:-.6px}
-h1:before{content:"";display:inline-block;width:7px;height:24px;background:var(--yellow);border-radius:4px;margin-right:11px;vertical-align:-4px}
+body{
+ margin:0;background:var(--bg);color:#eaecef;
+ font:14px Inter,system-ui,Arial,sans-serif
+}
+main{width:100%;max-width:1500px;margin:auto;padding:22px 22px 55px}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:18px;flex-wrap:wrap;padding:8px 0 24px;
+ border-bottom:1px solid var(--line)
+}
+h1{font-size:25px;font-weight:750;margin:0 0 7px}
+h1:before{
+ content:"";display:inline-block;width:7px;height:24px;
+ background:var(--blue);border-radius:4px;margin-right:11px;
+ vertical-align:-4px
+}
 .sub,.muted{color:var(--muted)}
-.pill{border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--yellow);background:#20232b;font-size:12px}
+.pill{
+ border:1px solid var(--line);border-radius:8px;padding:9px 13px;
+ color:var(--blue);background:#20232b;font-size:12px
+}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.card{padding:17px}
-.k{color:var(--muted);font-size:12px;font-weight:500}
-.v{font-size:24px;font-weight:700;margin-top:9px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-button{background:var(--yellow);color:#181a20;border:0;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.15s}
+.card{padding:15px}
+.k{color:var(--muted);font-size:12px}
+.v{font-size:22px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+button{
+ background:var(--blue);color:#101820;border:0;border-radius:7px;
+ padding:10px 14px;font-weight:700;cursor:pointer
+}
 button:hover{filter:brightness(1.1)}
 button.secondary{background:#2b3039;color:#eaecef;border:1px solid #383e48}
+button.danger{background:#48232c;color:#ff8292;border:1px solid #69313c}
 button:disabled{opacity:.5;cursor:wait}
-input,select{background:#0b0e11;border:1px solid #383e48;border-radius:7px;padding:11px;color:#fff;min-width:0;outline:none}
-input:focus,select:focus{border-color:var(--yellow)}
+input,select{
+ background:#0b0e11;border:1px solid #383e48;border-radius:7px;
+ padding:10px;color:#fff;min-width:0;width:100%;outline:none
+}
+input:focus,select:focus{border-color:var(--blue)}
 label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px}
-.panel{padding:0;overflow:hidden;margin:16px 0}
-.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.panelhead strong{font-size:15px;font-weight:700}
-.tablewrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
-th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;background:#1e2027}
-tbody tr:hover{background:#20232b}
-.status{font-size:10px;font-weight:700;border-radius:5px;padding:6px 8px;background:#123a2e;color:var(--green)}
-.potential{background:#3b3012;color:var(--yellow)}
-.wait{background:#29313e;color:#aebbd0}
-.score{font-weight:800;font-size:15px}
-.scorebar{height:5px;background:#303640;border-radius:99px;overflow:hidden;margin-top:6px;min-width:76px}
-.scorebar span{display:block;height:100%;background:var(--yellow)}
-.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}
-.controls input{width:140px}
-.wallet-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;padding:17px}
-.wallet-grid .card{background:var(--panel2);border:1px solid #303640;min-height:92px}
-.wallet-grid .card:first-child{border-color:#66531b;background:linear-gradient(120deg,#292516,#20232b)}
-.wallet-grid .card:first-child .v{color:var(--yellow);font-size:28px}
-.asset{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.panel{margin:16px 0;overflow:hidden}
+.panelhead{
+ padding:16px 18px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap
+}
+.panelhead strong{font-size:15px}
+.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:12px}
+.wallet-grid .card{background:var(--panel2);min-height:75px}
+.wallet-grid .v{font-size:18px}
+.asset{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;padding:13px 18px;border-top:1px solid var(--line)
+}
 .asset b{font-size:13px}
 .asset small{font-size:11px}
 .good{color:var(--green)}.bad{color:var(--red)}
-.log,.note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.7}
-.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#assets{background:#181a20}
-#refreshWallet{padding:8px 13px}
-#scan{background:var(--yellow)}
-#stop{border-color:#49313a;color:var(--red)}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}
+.controls label{min-width:130px}
+.controls button{min-height:39px}
+.tablewrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{
+ text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);
+ white-space:nowrap;font-size:12px
+}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;background:#1e2027}
+tbody tr:hover{background:#20232b}
+.status{font-size:10px;font-weight:700;border-radius:5px;padding:5px 7px;background:#123a2e;color:var(--green)}
+.potential{background:#3b3012;color:#e9c65d}
+.wait{background:#29313e;color:#aebbd0}
+.score{font-weight:800;font-size:15px}
+.scorebar{height:5px;background:#303640;border-radius:99px;overflow:hidden;margin-top:6px}
+.scorebar span{display:block;height:100%;background:var(--blue)}
 .settings{margin:0 14px 14px;border-top:1px solid var(--line);padding-top:12px}
 .settings summary{cursor:pointer;color:var(--muted);font-size:12px;padding:5px 0}
 .settings-content{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding-top:12px}
 .settings-content label{min-width:220px}
-.settings-content input{width:100%}
 .settings-content .note{flex-basis:100%}
-.calc-input{width:100%;margin-top:9px;font-size:21px;font-weight:700}
-.calc-select{width:100%;margin-top:9px;font-size:17px;font-weight:700}
+.note,.log{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.7}
+.calc-input,.calc-select{margin-top:8px;font-size:19px;font-weight:700}
 .calc-help{font-size:10px;margin-top:5px;color:var(--muted)}
+.position{
+ padding:15px 17px;border-top:1px solid var(--line);
+ display:grid;grid-template-columns:1fr auto;gap:12px
+}
+.position-title{font-size:15px;font-weight:750}
+.position-meta{font-size:11px;color:var(--muted);line-height:1.8;margin-top:5px}
+.position-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chart-wrap{grid-column:1/-1;background:#11151b;border-radius:8px;padding:8px;overflow:hidden}
+.chart{width:100%;height:150px;display:block}
+.chart-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:4px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:13px}
+.report-grid .card{background:var(--panel2)}
+.report-grid .v{font-size:20px}
 @media(max-width:760px){
  main{padding:12px 10px 35px}
  .top{align-items:flex-start;padding-bottom:16px}
  h1{font-size:21px}
  .sub{font-size:11px;line-height:1.5}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
- .card{padding:12px}
+ .card{padding:11px}
  .k{font-size:10px}
- .v{font-size:19px}
- .wallet-grid{grid-template-columns:1fr 1fr;padding:10px;gap:8px}
- .wallet-grid .card{padding:12px;min-height:85px}
- .wallet-grid .card:first-child{grid-column:1/-1}
- .wallet-grid .card:first-child .v{font-size:26px}
- .asset{padding:13px 12px}
- .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
- .controls button{padding:11px 7px;font-size:12px}
- .controls label{font-size:11px}
- .controls input{width:100%}
- .panelhead{padding:13px}
+ .v{font-size:18px}
+ .wallet-grid{padding:9px;gap:7px}
+ .wallet-grid .card{padding:10px;min-height:68px}
+ .wallet-grid .v{font-size:16px}
+ .asset{padding:12px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .controls button{font-size:11px;padding:9px 5px}
+ .controls label{min-width:0}
+ .panelhead{padding:12px}
  .panelhead strong{font-size:13px}
- .tablewrap{overflow:visible;padding:0 8px 8px}
- table{min-width:0;width:100%;border-collapse:separate;border-spacing:0 8px}
+ .tablewrap{overflow:visible;padding:0 7px 7px}
+ table{min-width:0;width:100%;border-collapse:separate;border-spacing:0 7px}
  thead{display:none}
  tbody{display:block}
- tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 9px;background:#20232b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:9px}
- tbody tr td{display:flex;justify-content:space-between;gap:7px;padding:8px 0;white-space:normal;font-size:11px;min-width:0;border-bottom:1px solid #303640}
- tbody tr td:before{content:attr(data-label);color:var(--muted);font-size:9px;text-transform:uppercase;flex-shrink:0}
+ tbody tr{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 9px;
+  background:#20232b;border:1px solid var(--line);
+  border-radius:9px;padding:8px 10px;margin-bottom:8px
+ }
+ tbody tr td{
+  display:flex;justify-content:space-between;gap:6px;
+  padding:8px 0;white-space:normal;font-size:10px;
+  min-width:0;border-bottom:1px solid #303640
+ }
+ tbody tr td:before{
+  content:attr(data-label);color:var(--muted);
+  font-size:9px;text-transform:uppercase;flex-shrink:0
+ }
  tbody tr td[colspan]{grid-column:1/-1;justify-content:center}
  tbody tr td[colspan]:before{content:none}
  .settings-content{display:grid;grid-template-columns:1fr}
  .settings-content label{min-width:0}
+ .position{grid-template-columns:1fr}
+ .position-actions{grid-column:1}
+ .chart-wrap{grid-column:1}
+ .report-grid{grid-template-columns:1fr 1fr;gap:7px;padding:9px}
+ .report-grid .v{font-size:17px}
 }
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#0b0e11">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-<script>
-if('serviceWorker'in navigator)
-window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-</script>
 </head>
 
 <body>
@@ -123,7 +172,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
 <header class="top">
  <div>
   <h1>Sport Scanner</h1>
-  <div class="sub">Binance spot analiza · novčanik samo za čitanje · bez automatskog trgovanja</div>
+  <div class="sub">Binance spot analiza · praćenje pozicija · bez automatskog trgovanja</div>
  </div>
  <div class="pill" id="connection">Spremno</div>
 </header>
@@ -133,7 +182,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
   <strong>Moj novčanik</strong>
   <div class="right">
    <span class="muted" id="walletUpdated">Nije povezan</span>
-   <button id="refreshWallet">Osveži</button>
+   <button id="refreshWallet" class="secondary">Osveži</button>
   </div>
  </div>
 
@@ -152,9 +201,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
   </div>
  </div>
 
- <div id="assets">
-  <div class="asset muted">Učitavanje novčanika…</div>
- </div>
+ <div id="assets"><div class="asset muted">Novčanik nije učitan.</div></div>
 
  <details class="settings">
   <summary>⚙ Podešavanja povezivanja</summary>
@@ -162,14 +209,11 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
    <label>Cloudflare Worker URL
     <input id="workerUrl" placeholder="https://sport-scanner-api....workers.dev">
    </label>
-   <label>Privatni APP_TOKEN
+   <label>APP_TOKEN
     <input id="appToken" type="password" placeholder="Unesi svoj token">
    </label>
    <button id="saveConnect">Sačuvaj i poveži</button>
-   <div class="note">
-    API ključevi ostaju na Cloudflare-u. Ovde se unosi samo APP_TOKEN.
-    Nikada ne unosi Binance Secret Key u ovu stranicu.
-   </div>
+   <div class="note">Binance API ključevi ostaju na Cloudflare-u. Ovde se unosi samo APP_TOKEN. Nikada ne unosi Binance Secret Key.</div>
   </div>
  </details>
 </section>
@@ -211,7 +255,7 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
  </label>
 </div>
 
-<div class="panel">
+<section class="panel">
  <div class="panelhead">
   <strong>Rangirani signali i kandidati</strong>
   <span class="muted" id="updated">Čeka se prvo skeniranje</span>
@@ -221,41 +265,87 @@ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-w
    <thead>
     <tr>
      <th>Rang</th><th>Par</th><th>Ocena</th><th>Status</th>
-     <th>Trenutna cena</th><th>Ulaz</th><th>Stop</th><th id="targetHeading">Cilj 1:2</th>
-     <th>RSI</th><th>ATR 1h</th><th>Neto cilj</th><th>Pozicija</th><th>Rizik</th>
+     <th>Cena</th><th>Ulaz</th><th>Stop</th><th id="targetHeading">Cilj 1:2</th>
+     <th>RSI</th><th>ATR 1h</th><th>Neto cilj</th><th>Pozicija</th><th>Rizik</th><th>Akcija</th>
     </tr>
    </thead>
    <tbody id="rows">
-    <tr><td colspan="13" class="muted">Još nema rezultata.</td></tr>
+    <tr><td colspan="14" class="muted">Još nema rezultata.</td></tr>
    </tbody>
   </table>
  </div>
-</div>
+</section>
 
-<div class="log" id="log">Novčanik se automatski povezuje kada postoji sačuvan token.</div>
+<section class="panel">
+ <div class="panelhead">
+  <strong>Moje otvorene pozicije</strong>
+  <span class="muted" id="positionCount">0 pozicija</span>
+ </div>
+ <div id="positions">
+  <div class="asset muted">Još nema evidentiranih pozicija.</div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="panelhead">
+  <strong>Mesečni izveštaj trgovanja</strong>
+  <label style="min-width:145px">
+   Mesec
+   <input type="month" id="reportMonth">
+  </label>
+ </div>
+ <div class="report-grid">
+  <div class="card">
+   <div class="k">Realizovan rezultat</div>
+   <div class="v" id="reportProfit">—</div>
+  </div>
+  <div class="card">
+   <div class="k">Dobitne / gubitničke</div>
+   <div class="v" id="reportWins">—</div>
+  </div>
+  <div class="card">
+   <div class="k">Uspešnost</div>
+   <div class="v" id="reportRate">—</div>
+  </div>
+  <div class="card">
+   <div class="k">Broj trgovina</div>
+   <div class="v" id="reportCount">—</div>
+  </div>
+ </div>
+ <div class="asset muted" id="reportFees">Naknade: —</div>
+</section>
+
+<div class="log" id="log">Aplikacija je spremna.</div>
 
 <div class="note">
- <b>Važno:</b> Skener ne kupuje i ne prodaje. Isključuje stablecoine i bStocks i tokene sa ATR(14) na 1h ispod 0,25%. Stop se procenjuje iz minimuma poslednjih 10 zatvorenih 1h sveća. Kalkulacija koristi procenjene troškove: 0,10% provizije po strani + 0,05% klizanja po strani. Planirani rizik je 2 USDT, dok kapital određuje maksimalnu veličinu pozicije. Ocena je rang tehničke postavke, nije verovatnoća uspeha. Novčanik prikazuje stanje preko Binance read-only API-ja; vrednosti i P/L mogu zavisiti od dostupnih podataka.
+ <b>Važno:</b> Skener ne kupuje i ne prodaje. Evidencija se odnosi samo na trgovine koje ručno potvrdiš kroz aplikaciju. U mesečni rezultat ulaze zatvorene evidentirane trgovine. Provizije unosiš prema stvarno plaćenim iznosima. Maksimalni profit prati se dok je aplikacija otvorena i dok ima pristup internetu; nije garantovano praćenje dok je aplikacija zatvorena.
 </div>
 
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
-let timer=null,busy=false,stopRequested=false;
-let lastCandidates=[];
+const $ = id => document.getElementById(id);
 
-const API='https://api.binance.com';
-const WORKER_DEFAULT='https://sport-scanner-api.bojicmilan7.workers.dev';
-const FEE_RATE=.001,SLIPPAGE_RATE=.0005,COST_RATE=FEE_RATE+SLIPPAGE_RATE,MIN_ATR_PCT=.25;
-const RISK_BUDGET=2;
+const API = 'https://api.binance.com';
+const WORKER_DEFAULT = 'https://sport-scanner-api.bojicmilan7.workers.dev';
 
-const STABLE_BASES=new Set([
+const RISK_BUDGET = 2;
+const FEE_RATE = .001;
+const SLIPPAGE_RATE = .0005;
+const COST_RATE = FEE_RATE + SLIPPAGE_RATE;
+const MIN_ATR_PCT = .25;
+
+let timer = null;
+let busy = false;
+let stopRequested = false;
+let lastCandidates = [];
+let openTrades = [];
+let priceTimer = null;
+
+const STABLE_BASES = new Set([
  'FDUSD','USDT','USDC','USDP','TUSD','DAI','BUSD','PYUSD',
  'USDE','USD1','USDS','UST','USTC','EUR','EURI','AEUR','USDD','FRAX'
 ]);
-
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 function fmt(x){
  return Number(x||0).toLocaleString('en-US',{maximumFractionDigits:8});
@@ -265,29 +355,56 @@ function money(x){
   minimumFractionDigits:2,maximumFractionDigits:2
  });
 }
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 
-function getTradeSettings(){
- const entered=Number($('capital').value);
- const capital=Number.isFinite(entered)&&entered>0?entered:100;
- const ratio=Number($('riskRatio').value)||2;
- return {capital,ratio};
+function config(){
+ return {
+  url:(localStorage.getItem('ss_worker_url')||WORKER_DEFAULT).replace(/\/+$/,''),
+  token:localStorage.getItem('ss_app_token')||''
+ };
 }
 
-function saveTradeSettings(){
- localStorage.setItem('ss_capital',$('capital').value);
- localStorage.setItem('ss_risk_ratio',$('riskRatio').value);
+async function api(path, options={}){
+ const c=config();
+ if(!c.token)throw Error('Nedostaje APP_TOKEN. Otvori podešavanja povezivanja.');
+
+ const response=await fetch(c.url+path,{
+  ...options,
+  headers:{
+   'Authorization':'Bearer '+c.token,
+   'Content-Type':'application/json',
+   ...(options.headers||{})
+  }
+ });
+
+ const data=await response.json();
+ if(!response.ok)throw Error(data.error||data.message||('API greška '+response.status));
+ return data;
+}
+
+function tradeSettings(){
+ const capital=Number($('capital').value);
+ const ratio=Number($('riskRatio').value)||2;
+ return {
+  capital:Number.isFinite(capital)&&capital>0?capital:100,
+  ratio
+ };
 }
 
 function updateTradeSummary(){
- const {capital,ratio}=getTradeSettings();
- const target=RISK_BUDGET*ratio;
+ const {capital,ratio}=tradeSettings();
  $('riskSummary').textContent=
-  `Planirani rizik ${money(RISK_BUDGET)} / cilj ${money(target)} USDT · kapital ${money(capital)} USDT`;
+  `Rizik ${money(RISK_BUDGET)} / cilj ${money(RISK_BUDGET*ratio)} USDT · kapital ${money(capital)} USDT`;
  $('targetHeading').textContent='Cilj 1:'+ratio;
 }
 
 function calculatePosition(x){
- const {capital,ratio}=getTradeSettings();
+ const {capital,ratio}=tradeSettings();
  const entry=x.entry,stop=x.stop;
  const lossPerUnit=(entry-stop)+entry*COST_RATE+stop*COST_RATE;
 
@@ -296,18 +413,11 @@ function calculatePosition(x){
  }
 
  const qty=Math.min(RISK_BUDGET/lossPerUnit,capital/entry);
- const actualRisk=qty*lossPerUnit;
+ const risk=qty*lossPerUnit;
  const target=(entry*(1+COST_RATE)+ratio*lossPerUnit)/(1-COST_RATE);
  const netTarget=qty*((target-entry)-entry*COST_RATE-target*COST_RATE);
 
- return {
-  ...x,
-  qty,
-  notional:qty*entry,
-  risk:actualRisk,
-  target,
-  netTarget
- };
+ return {...x,qty,notional:qty*entry,risk,target,netTarget};
 }
 
 function renderCandidates(){
@@ -320,7 +430,7 @@ function renderCandidates(){
   const cls=x.status==='POTVRĐEN SIGNAL'?'':x.status==='BLIZU ULAZA'?'potential':'wait';
 
   return `<tr>
-   <td data-label="Rang"><b>#${i+1}</b></td>
+   <td data-label="Rang">#${i+1}</td>
    <td data-label="Par"><b>${escapeHtml(x.sym)}</b></td>
    <td data-label="Ocena">
     <div class="score">${x.score}/100</div>
@@ -332,12 +442,15 @@ function renderCandidates(){
    <td data-label="Stop">${fmt(x.stop)}</td>
    <td data-label="Cilj">${fmt(x.target)}</td>
    <td data-label="RSI">${x.rsi.toFixed(1)}</td>
-   <td data-label="ATR 1h">${x.atr.toFixed(2)}%</td>
+   <td data-label="ATR">${x.atr.toFixed(2)}%</td>
    <td data-label="Neto cilj">≈ ${x.netTarget.toFixed(2)} USDT</td>
    <td data-label="Pozicija">${fmt(x.notional)} USDT</td>
    <td data-label="Rizik">≈ ${x.risk.toFixed(2)} USDT</td>
+   <td data-label="Akcija">
+    <button onclick="recordCandidate('${escapeHtml(x.sym)}')">Evidentiraj</button>
+   </td>
   </tr>`;
- }).join(''):'<tr><td colspan="13" class="muted">Nema kandidata po zadatim pravilima.</td></tr>';
+ }).join(''):'<tr><td colspan="14" class="muted">Nema kandidata po zadatim pravilima.</td></tr>';
 }
 
 async function get(path){
@@ -347,7 +460,8 @@ async function get(path){
 }
 
 function ema(a,n){
- let k=2/(n+1),v=a[0];
+ const k=2/(n+1);
+ let v=a[0];
  for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);
  return v;
 }
@@ -355,12 +469,12 @@ function ema(a,n){
 function rsi(a,n=14){
  let g=0,l=0;
  for(let i=1;i<=n;i++){
-  let d=a[i]-a[i-1];
+  const d=a[i]-a[i-1];
   if(d>0)g+=d;else l-=d;
  }
  g/=n;l/=n;
  for(let i=n+1;i<a.length;i++){
-  let d=a[i]-a[i-1];
+  const d=a[i]-a[i-1];
   g=(g*(n-1)+Math.max(d,0))/n;
   l=(l*(n-1)+Math.max(-d,0))/n;
  }
@@ -369,67 +483,73 @@ function rsi(a,n=14){
 
 function atrPct(rows,n=14){
  if(rows.length<n+1)return 0;
- let trs=[];
+ const trs=[];
  for(let i=1;i<rows.length;i++){
-  let x=rows[i],p=rows[i-1];
+  const x=rows[i],p=rows[i-1];
   trs.push(Math.max(x.h-x.l,Math.abs(x.h-p.c),Math.abs(x.l-p.c)));
  }
  return trs.slice(-n).reduce((s,v)=>s+v,0)/n/rows.at(-1).c*100;
 }
 
 async function candles(sym,tf,limit){
- let d=await get(`/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${limit}`);
+ const d=await get(`/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${limit}`);
  return d.slice(0,-1).map(x=>({
   o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]
  }));
 }
 
 async function analyse(sym,baseAsset){
- if(STABLE_BASES.has(baseAsset)||(/B$/.test(baseAsset)&&baseAsset!=='BNB'))return null;
+ if(STABLE_BASES.has(baseAsset)||(baseAsset.endsWith('B')&&baseAsset!=='BNB'))return null;
 
- const [h4,h1]=await Promise.all([
+ const [h4,h1,m15]=await Promise.all([
   candles(sym,'4h',220),
-  candles(sym,'1h',80)
+  candles(sym,'1h',80),
+  candles(sym,'15m',60)
  ]);
 
- if(h4.length<200||h1.length<30)return null;
+ if(h4.length<200||h1.length<30||m15.length<30)return null;
 
- const c4=h4.map(x=>x.c),c=h1.map(x=>x.c);
- const last=h1.at(-1),prev=h1.at(-2),atr=atrPct(h1,14);
+ const c4=h4.map(x=>x.c);
+ const c1=h1.map(x=>x.c);
+ const c15=m15.map(x=>x.c);
+ const last=h1.at(-1),prev=h1.at(-2);
+ const short=m15.at(-1);
+ const atr=atrPct(h1,14);
 
  if(atr<MIN_ATR_PCT)return null;
 
  const e50=ema(c4.slice(-200),50);
  const e200=ema(c4.slice(-200),200);
- const price4=c4.at(-1);
+ if(!(e50>e200&&c4.at(-1)>e200))return null;
 
- if(!(e50>e200&&price4>e200))return null;
-
- const e20=ema(c.slice(-60),20);
- const e50h=ema(c.slice(-60),50);
+ const e20=ema(c1.slice(-60),20);
+ const e50h=ema(c1.slice(-60),50);
  const near=Math.min(last.l,prev.l)<=Math.max(e20,e50h)*1.01;
- const rPrev=rsi(c.slice(0,-1));
- const rNow=rsi(c);
+
+ const rPrev=rsi(c1.slice(0,-1));
+ const rNow=rsi(c1);
+ const r15=rsi(c15);
+
  const volAvg=h1.slice(-21,-1).reduce((s,x)=>s+x.v,0)/20;
  const volRatio=volAvg>0?last.v/volAvg:0;
  const bullish=last.c>last.o;
  const recovery=rPrev<=50&&rNow>50;
  const volume=last.v>volAvg;
- const confirmed=near&&bullish&&recovery&&volume;
- const potential=near&&rNow<55;
+ const momentum15=short.c>short.o&&r15>45;
+
+ const confirmed=near&&bullish&&recovery&&volume&&momentum15;
+ const potential=near&&rNow<55&&r15>42;
 
  if(!confirmed&&!potential)return null;
 
  const stop=Math.min(...h1.slice(-10).map(x=>x.l));
  const entry=last.c;
  const dist=(entry-stop)/entry;
-
  if(!(dist>0&&dist<=.08))return null;
 
- const trendScore=25*(e50>e200?.65+.35*Math.min(1,Math.max(0,(price4/e200-1)/.025)):0);
+ const trendScore=25*Math.min(1,Math.max(.65,.65+.35*(c4.at(-1)/e200-1)/.025));
  const emaDist=Math.min(Math.abs(last.c-e20)/e20,Math.abs(last.c-e50h)/e50h);
  let locationScore=last.c>e20?20:last.c>e50h?15:near?10:4;
-
  if(emaDist>.025)locationScore=Math.min(locationScore,7);
 
  const rsiScore=
@@ -449,18 +569,22 @@ async function analyse(sym,baseAsset){
  const body=Math.abs(last.c-last.o)/range;
  const candleScore=bullish?(body>=.7?10:body>=.4?8:6):2;
  const riskScore=dist<=.025?10:dist<=.04?8:dist<=.06?5:2;
- const score=Math.round(trendScore+locationScore+rsiScore+volumeScore+candleScore+riskScore);
- const status=confirmed?'POTVRĐEN SIGNAL':score>=75?'BLIZU ULAZA':'ČEKAJ';
+ const momentumScore=momentum15?10:4;
 
- return{
-  sym,status,entry,stop,rsi:rNow,atr,
-  score,currentPrice:entry
+ const score=Math.round(
+  trendScore+locationScore+rsiScore+volumeScore+
+  candleScore+riskScore+momentumScore
+ );
+
+ return {
+  sym,
+  status:confirmed?'POTVRĐEN SIGNAL':score>=75?'BLIZU ULAZA':'ČEKAJ',
+  entry,stop,rsi:rNow,atr,score,currentPrice:entry
  };
 }
 
 async function runScan(){
  if(busy)return;
-
  busy=true;
  stopRequested=false;
  $('scan').disabled=true;
@@ -483,33 +607,28 @@ async function runScan(){
    !STABLE_BASES.has(s.baseAsset)&&
    !(s.baseAsset!=='BNB'&&s.baseAsset.endsWith('B'))&&
    !(/bStocks/i.test(s.baseAssetName||''))&&
-   ((vols.get(s.symbol)||0)>=min)
+   (vols.get(s.symbol)||0)>=min
   );
 
-  const syms=tradable.map(s=>s.symbol);
   const baseBySymbol=new Map(tradable.map(s=>[s.symbol,s.baseAsset]));
-
-  $('pairs').textContent=syms.length;
+  $('pairs').textContent=tradable.length;
 
   const found=[];
   let done=0;
 
-  for(const sym of syms){
+  for(const item of tradable){
    if(stopRequested)break;
-
    try{
-    const x=await analyse(sym,baseBySymbol.get(sym));
+    const x=await analyse(item.symbol,baseBySymbol.get(item.symbol));
     if(x){
-     x.currentPrice=prices.get(sym)||x.entry;
+     x.currentPrice=prices.get(item.symbol)||x.entry;
      found.push(x);
     }
    }catch(e){}
-
    done++;
-
    if(done%10===0){
-    $('log').textContent=`Obrađeno ${done}/${syms.length} parova · kandidata: ${found.length}`;
-    await sleep(120);
+    $('log').textContent=`Obrađeno ${done}/${tradable.length} parova · kandidata: ${found.length}`;
+    await sleep(100);
    }
   }
 
@@ -518,83 +637,266 @@ async function runScan(){
   renderCandidates();
 
   $('updated').textContent='Ažurirano: '+new Date().toLocaleString('sr-RS');
-  $('log').textContent=`Završeno: ${done}/${syms.length} parova. Prikazana su najviše 3 kandidata.`;
-  $('connection').textContent='Binance tržišni podaci povezani';
+  $('log').textContent=`Završeno: ${done}/${tradable.length} parova.`;
+  $('connection').textContent='Tržišni podaci povezani';
 
  }catch(e){
   $('connection').textContent='Greška u povezivanju';
-  $('log').textContent=e.message+' — proveri internet ili pokušaj ponovo.';
+  $('log').textContent=e.message;
  }finally{
   busy=false;
   $('scan').disabled=false;
  }
 }
 
-function savedConfig(){
- return{
-  url:localStorage.getItem('ss_worker_url')||WORKER_DEFAULT,
-  token:localStorage.getItem('ss_app_token')||''
+async function recordCandidate(symbol){
+ const candidate=lastCandidates.find(x=>x.sym===symbol);
+ if(!candidate)return;
+
+ const calculated=calculatePosition(candidate);
+
+ const entry=Number(prompt(
+  `Unesi stvarnu prosečnu cenu kupovine za ${symbol}:`,
+  candidate.currentPrice
+ ));
+ if(!(entry>0))return;
+
+ const quantity=Number(prompt(
+  `Unesi stvarno kupljenu količinu ${symbol}:`,
+  calculated.qty.toFixed(6)
+ ));
+ if(!(quantity>0))return;
+
+ const fee=Number(prompt('Unesi proviziju kupovine u USDT:', '0'));
+ if(!Number.isFinite(fee)||fee<0)return;
+
+ const stop=Number(prompt('Unesi stop-loss cenu:', candidate.stop));
+ if(!(stop>0))return;
+
+ const target=Number(prompt('Unesi take-profit cenu:', calculated.target));
+ if(!(target>0))return;
+
+ try{
+  await api('/api/trades/open',{
+   method:'POST',
+   body:JSON.stringify({
+    symbol,
+    quantity,
+    entryPrice:entry,
+    stopLoss:stop,
+    takeProfit:target,
+    entryFee:fee
+   })
+  });
+
+  $('log').textContent=`${symbol}: pozicija je evidentirana.`;
+  await loadTrades();
+ }catch(e){
+  alert('Greška: '+e.message);
+ }
+}
+
+function makeChart(t){
+ const min=Number(t.min_price);
+ const max=Number(t.max_price);
+ const entry=Number(t.entry_price);
+ const tp=Number(t.take_profit);
+ const sl=Number(t.stop_loss);
+ const current=Number(t.currentPrice||entry);
+
+ const vals=[min,max,entry,current];
+ if(tp>0)vals.push(tp);
+ if(sl>0)vals.push(sl);
+
+ let low=Math.min(...vals);
+ let high=Math.max(...vals);
+ const pad=(high-low)*.15||entry*.01;
+ low-=pad;high+=pad;
+
+ const y=v=>130-(v-low)/(high-low)*112;
+ const line=(v,color,dash='')=>{
+  if(!(v>0))return '';
+  const yy=y(v);
+  return `<line x1="5" y1="${yy}" x2="995" y2="${yy}" stroke="${color}" stroke-width="2" stroke-dasharray="${dash}"/>`;
  };
+
+ return `<svg class="chart" viewBox="0 0 1000 150" preserveAspectRatio="none">
+  <rect x="0" y="0" width="1000" height="150" fill="#11151b"/>
+  ${line(entry,'#65b9f7')}
+  ${line(tp,'#0ecb81','8 5')}
+  ${line(sl,'#f6465d','8 5')}
+  ${line(current,'#ffffff','3 5')}
+  <circle cx="990" cy="${y(current)}" r="5" fill="#ffffff"/>
+ </svg>
+ <div class="chart-legend">
+  <span><i class="dot" style="background:#65b9f7"></i>Ulaz ${fmt(entry)}</span>
+  <span><i class="dot" style="background:#0ecb81"></i>TP ${fmt(tp)}</span>
+  <span><i class="dot" style="background:#f6465d"></i>SL ${fmt(sl)}</span>
+  <span><i class="dot" style="background:#fff"></i>Trenutna ${fmt(current)}</span>
+ </div>`;
 }
 
-function setConfigInputs(){
- const c=savedConfig();
- $('workerUrl').value=c.url;
- $('appToken').value=c.token;
+async function loadTrades(){
+ const data=await api('/api/trades');
+ openTrades=(data.trades||[]).filter(t=>t.status==='OPEN');
+ renderTrades();
 }
 
-async function loadWallet(){
- const c=savedConfig();
+function renderTrades(){
+ $('positionCount').textContent=openTrades.length+' pozicija';
 
- if(!c.token){
-  $('walletUpdated').textContent='Nije povezan';
-  $('assets').innerHTML='<div class="asset muted">Otvori podešavanja i unesi APP_TOKEN da povežeš novčanik.</div>';
+ if(!openTrades.length){
+  $('positions').innerHTML='<div class="asset muted">Još nema evidentiranih pozicija.</div>';
   return;
  }
 
- const base=c.url.replace(/\/+$/,'');
+ $('positions').innerHTML=openTrades.map(t=>{
+  const entry=Number(t.entry_price);
+  const current=Number(t.currentPrice||entry);
+  const qty=Number(t.quantity);
+  const pnl=(current-entry)*qty-Number(t.entry_fee||0);
+  const cls=pnl>=0?'good':'bad';
+
+  return `<div class="position">
+   <div>
+    <div class="position-title">${escapeHtml(t.symbol)}
+     <span class="${cls}">${pnl>=0?'+':''}${money(pnl)} USDT</span>
+    </div>
+    <div class="position-meta">
+     Količina: ${fmt(qty)}<br>
+     Ulaz: ${fmt(entry)} USDT<br>
+     Trenutna cena: ${fmt(current)} USDT<br>
+     TP: ${fmt(t.take_profit)} · SL: ${fmt(t.stop_loss)}<br>
+     Maksimalna cena: ${fmt(t.max_price)}<br>
+     Najniža cena: ${fmt(t.min_price)}
+    </div>
+   </div>
+   <div class="position-actions">
+    <button class="secondary" onclick="closePosition(${t.id})">Zatvori poziciju</button>
+   </div>
+   <div class="chart-wrap">${makeChart(t)}</div>
+  </div>`;
+ }).join('');
+}
+
+async function updatePrices(){
+ if(!openTrades.length)return;
+
+ for(const t of openTrades){
+  try{
+   const data=await get(`/api/v3/ticker/price?symbol=${t.symbol}`);
+   const price=Number(data.price);
+   if(!(price>0))continue;
+
+   await api('/api/trades/update',{
+    method:'POST',
+    body:JSON.stringify({id:t.id,price})
+   });
+
+   t.currentPrice=price;
+   t.max_price=Math.max(Number(t.max_price),price);
+   t.min_price=Math.min(Number(t.min_price),price);
+
+  }catch(e){
+   console.warn('Price update:',e.message);
+  }
+ }
+
+ renderTrades();
+}
+
+async function closePosition(id){
+ const t=openTrades.find(x=>Number(x.id)===Number(id));
+ if(!t)return;
+
+ const price=Number(prompt(
+  `Unesi stvarnu prosečnu prodajnu cenu za ${t.symbol}:`,
+  t.currentPrice||t.entry_price
+ ));
+ if(!(price>0))return;
+
+ const fee=Number(prompt('Unesi proviziju prodaje u USDT:', '0'));
+ if(!Number.isFinite(fee)||fee<0)return;
+
+ const estimate=
+  (price-Number(t.entry_price))*Number(t.quantity)-
+  Number(t.entry_fee||0)-fee;
+
+ if(!confirm(
+  `Procena neto rezultata: ${estimate.toFixed(2)} USDT.\n\nPotvrđuješ zatvaranje evidencije?`
+ ))return;
+
+ try{
+  const result=await api('/api/trades/close',{
+   method:'POST',
+   body:JSON.stringify({id,exitPrice:price,exitFee:fee})
+  });
+
+  $('log').textContent=`Pozicija zatvorena. Neto rezultat: ${money(result.pnlNet)} USDT.`;
+  await loadTrades();
+  await loadReport();
+ }catch(e){
+  alert('Greška: '+e.message);
+ }
+}
+
+async function loadReport(){
+ const month=$('reportMonth').value;
+ if(!month)return;
+
+ try{
+  const data=await api('/api/report?month='+encodeURIComponent(month));
+
+  const profit=Number(data.netProfit||0);
+  $('reportProfit').textContent=(profit>=0?'+':'')+money(profit)+' USDT';
+  $('reportProfit').className='v '+(profit>=0?'good':'bad');
+  $('reportWins').textContent=`${data.wins} / ${data.losses}`;
+  $('reportRate').textContent=Number(data.winRate||0).toFixed(1)+'%';
+  $('reportCount').textContent=data.totalTrades;
+  $('reportFees').textContent='Ukupne evidentirane naknade: '+money(data.fees)+' USDT';
+
+ }catch(e){
+  $('reportProfit').textContent='Greška';
+  $('reportFees').textContent=e.message;
+ }
+}
+
+async function loadWallet(){
+ const c=config();
+
+ if(!c.token){
+  $('walletUpdated').textContent='Nije povezan';
+  $('assets').innerHTML='<div class="asset muted">Otvori podešavanja i unesi APP_TOKEN.</div>';
+  return;
+ }
+
  $('refreshWallet').disabled=true;
  $('walletUpdated').textContent='Učitavanje…';
 
  try{
-  const r=await fetch(base+'/api/portfolio',{
+  const response=await fetch(c.url+'/api/portfolio',{
    headers:{Authorization:'Bearer '+c.token}
   });
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||data.message||'Greška API');
 
-  const data=await r.json();
-
-  if(!r.ok)throw Error(data.error||data.message||`Greška API ${r.status}`);
-
-  const assets=Array.isArray(data.assets)?data.assets:Array.isArray(data.balances)?data.balances:[];
-  const total=Number(data.totalUSDT??data.totalValueUSDT??data.totalUsdtValue??data.totalValue??0);
-  const usdt=assets.find(a=>(a.asset||a.symbol)==='USDT');
+  const assets=Array.isArray(data.assets)?data.assets:[];
+  const total=Number(data.totalUSDT||0);
+  const usdt=assets.find(a=>a.asset==='USDT');
 
   $('walletTotal').textContent=money(total)+' USDT';
-  $('walletUsdt').textContent=money(
-   usdt?
-    Number(usdt.free||0):
-    Number(data.freeUSDT||0)
-  )+' USDT';
+  $('walletUsdt').textContent=money(usdt?usdt.free:0)+' USDT';
 
-  const visible=assets.filter(a=>
-   Number(a.valueUSDT??a.usdtValue??a.value??0)>5
-  );
-
+  const visible=assets.filter(a=>Number(a.valueUSDT)>5);
   $('walletCount').textContent=visible.length;
 
-  $('assets').innerHTML=visible.length?visible.map(a=>{
-   const name=a.asset||a.symbol||'—';
-   const qty=Number(a.quantity??a.total??((Number(a.free)||0)+(Number(a.locked)||0)));
-   const val=Number(a.valueUSDT??a.usdtValue??a.value??0);
-
-   return `<div class="asset">
-    <span>
-     <b>${escapeHtml(name)}</b><br>
-     <small class="muted">${fmt(qty)}</small>
-    </span>
-    <b>${money(val)} USDT</b>
-   </div>`;
-  }).join(''):'<div class="asset muted">Nema sredstava sa raspoloživom USDT vrednošću.</div>';
+  $('assets').innerHTML=visible.length?visible.map(a=>`
+   <div class="asset">
+    <span><b>${escapeHtml(a.asset)}</b><br>
+    <small class="muted">${fmt(a.quantity)}</small></span>
+    <b>${money(a.valueUSDT)} USDT</b>
+   </div>
+  `).join(''):'<div class="asset muted">Nema sredstava za prikaz.</div>';
 
   $('walletUpdated').textContent='Ažurirano '+new Date().toLocaleTimeString('sr-RS');
   $('connection').textContent='Novčanik povezan';
@@ -607,37 +909,7 @@ async function loadWallet(){
  }
 }
 
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
-$('capital').addEventListener('input',()=>{
- saveTradeSettings();
- renderCandidates();
-});
-
-$('riskRatio').addEventListener('change',()=>{
- saveTradeSettings();
- renderCandidates();
-});
-
-function loadTradeSettings(){
- const capital=localStorage.getItem('ss_capital');
- const ratio=localStorage.getItem('ss_risk_ratio');
-
- if(capital!==null&&Number(capital)>0)$('capital').value=capital;
- if(['1','1.5','2','3'].includes(ratio))$('riskRatio').value=ratio;
-
- updateTradeSummary();
-}
-
-$('saveConnect').onclick=()=>{
+function saveSettings(){
  const url=$('workerUrl').value.trim();
  const token=$('appToken').value.trim();
 
@@ -648,19 +920,52 @@ $('saveConnect').onclick=()=>{
 
  localStorage.setItem('ss_worker_url',url);
  localStorage.setItem('ss_app_token',token);
+ $('log').textContent='Podešavanja sačuvana.';
+ initializeConnectedFeatures();
+}
 
- $('log').textContent='Podešavanja sačuvana. Povezivanje novčanika…';
- loadWallet();
-};
+async function initializeConnectedFeatures(){
+ try{
+  await loadWallet();
+  await loadTrades();
+  await loadReport();
 
+  if(priceTimer)clearInterval(priceTimer);
+  priceTimer=setInterval(updatePrices,60000);
+
+  $('connection').textContent='Aplikacija povezana';
+ }catch(e){
+  $('log').textContent='Povezivanje: '+e.message;
+ }
+}
+
+function loadSettings(){
+ $('workerUrl').value=config().url;
+ $('appToken').value=config().token;
+
+ const capital=localStorage.getItem('ss_capital');
+ const ratio=localStorage.getItem('ss_risk_ratio');
+ if(capital&&Number(capital)>0)$('capital').value=capital;
+ if(['1','1.5','2','3'].includes(ratio))$('riskRatio').value=ratio;
+
+ updateTradeSummary();
+}
+
+$('capital').addEventListener('input',()=>{
+ localStorage.setItem('ss_capital',$('capital').value);
+ renderCandidates();
+});
+$('riskRatio').addEventListener('change',()=>{
+ localStorage.setItem('ss_risk_ratio',$('riskRatio').value);
+ renderCandidates();
+});
+$('saveConnect').onclick=saveSettings;
 $('refreshWallet').onclick=loadWallet;
 
 $('scan').onclick=async()=>{
  if(timer)clearInterval(timer);
-
  $('stop').disabled=false;
  await runScan();
-
  const mins=Math.max(5,Math.min(240,Number($('interval').value)||5));
  timer=setInterval(runScan,mins*60000);
 };
@@ -673,11 +978,18 @@ $('stop').onclick=()=>{
  $('log').textContent='Automatsko skeniranje je zaustavljeno.';
 };
 
-setConfigInputs();
-loadTradeSettings();
+$('reportMonth').addEventListener('change',loadReport);
 
-if(savedConfig().token){
- loadWallet();
+const now=new Date();
+$('reportMonth').value=
+ `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+
+loadSettings();
+
+if(config().token){
+ initializeConnectedFeatures();
+}else{
+ $('assets').innerHTML='<div class="asset muted">Unesi APP_TOKEN u podešavanjima da povežeš novčanik i evidenciju.</div>';
 }
 </script>
 </body>
