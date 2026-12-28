@@ -963,19 +963,18 @@ $('saveConnect').onclick=saveSettings;
 $('refreshWallet').onclick=loadWallet;
 
 $('scan').onclick=async()=>{
- if(timer)clearInterval(timer);
- $('stop').disabled=false;
- await runScan();
- const mins=Math.max(5,Math.min(240,Number($('interval').value)||5));
- timer=setInterval(runScan,mins*60000);
+  if(timer)clearInterval(timer);
+  timer=null;
+  $('stop').disabled=true;
+  stopRequested=false;
+  await runScan();
 };
 
 $('stop').onclick=()=>{
- stopRequested=true;
- if(timer)clearInterval(timer);
- timer=null;
- $('stop').disabled=true;
- $('log').textContent='Automatsko skeniranje je zaustavljeno.';
+  stopRequested=true;
+  if(timer)clearInterval(timer);
+  timer=null;
+  $('stop').disabled=true;
 };
 
 $('reportMonth').addEventListener('change',loadReport);
